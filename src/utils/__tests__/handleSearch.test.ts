@@ -43,7 +43,7 @@ describe("handleSearch", () => {
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query: "Tylenol", source_language: "English" }),
+        body: JSON.stringify({ query: "Tylenol", source_language: "en" }),
       },
     );
   };
@@ -70,14 +70,12 @@ describe("handleSearch", () => {
     expect(setMedicines).not.toHaveBeenCalled();
   });
 
-  it("throws an error when the API response status is not ok (200)", async () => {
+  it("sets an error message when the API response status is not ok", async () => {
     fetchMock.mockResponseOnce("", { status: 404 });
 
     await callHandleSearch();
 
-    expect(setErrorMessage).toHaveBeenCalledWith(
-      "Unable to connect to the service. Please try again later.",
-    );
+    expect(setErrorMessage).toHaveBeenCalledWith("HTTP error! Status: 404");
     expect(setMedicines).not.toHaveBeenCalled();
   });
 
