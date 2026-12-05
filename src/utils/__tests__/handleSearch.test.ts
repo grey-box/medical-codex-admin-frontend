@@ -27,13 +27,14 @@ describe("handleSearch", () => {
     setMedicines = jest.fn();
   });
 
-  const callHandleSearch = () => handleSearch(
-    "Tylenol",
-    "English",
-    setMedicines,
-    NEXT_PUBLIC_API_URL,
-    setErrorMessage,
-  );
+  const callHandleSearch = () =>
+    handleSearch(
+      "Tylenol",
+      "English",
+      setMedicines,
+      NEXT_PUBLIC_API_URL,
+      setErrorMessage,
+    );
 
   const expectFetchCalledWith = () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
