@@ -9,7 +9,8 @@ import handleSymptomsTranslate from "@/utils/handleSymptomsTranslate";
 import HelpModal from "@/components/ui/modals/HelpModal";
 import Head from "next/head";
 
-const NEXT_PUBLIC_API_URL: string | undefined = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080';
+const NEXT_PUBLIC_API_URL: string | undefined =
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
 
 const languages = ["English", "Ukrainian", "Russian", "French"];
 
@@ -19,24 +20,24 @@ const HomePage: FC = () => {
   }, []);
   const [inputSearch, setInputSearch] = useState<string>("");
   const [outputTranslation, setOutputTranslation] = useState<string>("");
-  const [medicines, setMedicines] = useState<Array<{
-    matching_algorithm: string,
-    matching_name: string,
-    matching_row_number: number,
-    matching_source: number,
-    matching_uid: number,
-  }>>(
-    [],
-  );
-  const [symptoms, setSymptoms] = useState<Array<{
-    matching_algorithm: string,
-    matching_name: string,
-    matching_row_number: number,
-    matching_source: number,
-    matching_uid: number,
-  }>>(
-    [],
-  );
+  const [medicines, setMedicines] = useState<
+    Array<{
+      matching_algorithm: string;
+      matching_name: string;
+      matching_row_number: number;
+      matching_source: number;
+      matching_uid: number;
+    }>
+  >([]);
+  const [symptoms, setSymptoms] = useState<
+    Array<{
+      matching_algorithm: string;
+      matching_name: string;
+      matching_row_number: number;
+      matching_source: number;
+      matching_uid: number;
+    }>
+  >([]);
   const [selectedMedicine, setSelectedMedicine] = useState<string>("");
   const [selectedSymptom, setSelectedSymptom] = useState<string>("");
   const [targetLanguage, setTargetLanguage] = useState<string>("");
@@ -45,11 +46,11 @@ const HomePage: FC = () => {
   const [translateError, setTranslateError] = useState<string | null>(null);
   const [loadingSearch, setLoadingSearch] = useState<boolean>(false);
   const [loadingTranslate, setLoadingTranslate] = useState<boolean>(false);
-  const [infoSet, setInfoSet] = useState<'medicine' | 'symptoms'>('medicine');
+  const [infoSet, setInfoSet] = useState<"medicine" | "symptoms">("medicine");
 
   const handleSearchAction = async () => {
     setLoadingSearch(true);
-    if (infoSet === 'medicine') {
+    if (infoSet === "medicine") {
       await handleSearch(
         inputSearch,
         sourceLanguage,
@@ -72,8 +73,10 @@ const HomePage: FC = () => {
   const handleTranslateAction = async (): Promise<string | null> => {
     setLoadingTranslate(true);
     try {
-      if (infoSet === 'medicine') {
-        const selectedMedicineObject = medicines.find(med => med.matching_name === selectedMedicine);
+      if (infoSet === "medicine") {
+        const selectedMedicineObject = medicines.find(
+          (med) => med.matching_name === selectedMedicine,
+        );
         if (!selectedMedicineObject) {
           setTranslateError("Selected medicine not found in the results.");
           return null;
@@ -85,7 +88,9 @@ const HomePage: FC = () => {
           NEXT_PUBLIC_API_URL,
         );
       } else {
-        const selectedSymptomObject = symptoms.find(sym => sym.matching_name === selectedSymptom);
+        const selectedSymptomObject = symptoms.find(
+          (sym) => sym.matching_name === selectedSymptom,
+        );
         if (!selectedSymptomObject) {
           setTranslateError("Selected symptom not found in the results.");
           return null;
@@ -113,7 +118,7 @@ const HomePage: FC = () => {
     setOutputTranslation("");
   };
 
-  const handleInfoSetChange = (newInfoSet: 'medicine' | 'symptoms') => {
+  const handleInfoSetChange = (newInfoSet: "medicine" | "symptoms") => {
     setInfoSet(newInfoSet);
     setInputSearch("");
     setOutputTranslation("");
@@ -137,9 +142,11 @@ const HomePage: FC = () => {
     setOutputTranslation("");
   }, [targetLanguage]);
 
-  const currentResults = infoSet === 'medicine' ? medicines : symptoms;
-  const currentSelected = infoSet === 'medicine' ? selectedMedicine : selectedSymptom;
-  const setCurrentSelected = infoSet === 'medicine' ? setSelectedMedicine : setSelectedSymptom;
+  const currentResults = infoSet === "medicine" ? medicines : symptoms;
+  const currentSelected =
+    infoSet === "medicine" ? selectedMedicine : selectedSymptom;
+  const setCurrentSelected =
+    infoSet === "medicine" ? setSelectedMedicine : setSelectedSymptom;
 
   return (
     <div className="relative flex flex-col overflow-hidden">
@@ -174,8 +181,8 @@ const HomePage: FC = () => {
               <label className="flex items-center gap-2 cursor-pointer">
                 <input
                   type="checkbox"
-                  checked={infoSet === 'medicine'}
-                  onChange={() => handleInfoSetChange('medicine')}
+                  checked={infoSet === "medicine"}
+                  onChange={() => handleInfoSetChange("medicine")}
                   className="w-4 h-4"
                 />
                 <span>Medicine/Drug</span>
@@ -183,8 +190,8 @@ const HomePage: FC = () => {
               <label className="flex items-center gap-2 cursor-pointer">
                 <input
                   type="checkbox"
-                  checked={infoSet === 'symptoms'}
-                  onChange={() => handleInfoSetChange('symptoms')}
+                  checked={infoSet === "symptoms"}
+                  onChange={() => handleInfoSetChange("symptoms")}
                   className="w-4 h-4"
                 />
                 <span>Symptoms</span>
@@ -203,15 +210,23 @@ const HomePage: FC = () => {
           searchError={searchError}
           setSearchError={setSearchError}
           loading={loadingSearch}
-          searchTitle={infoSet === 'medicine' ? "Search for drug name..." : "Search for symptoms..."}
-          searchPlaceholder={infoSet === 'medicine' ? "Word to search" : "Symptom to search"}
+          searchTitle={
+            infoSet === "medicine"
+              ? "Search for drug name..."
+              : "Search for symptoms..."
+          }
+          searchPlaceholder={
+            infoSet === "medicine" ? "Word to search" : "Symptom to search"
+          }
         />
 
         <ResultsSection
           medicines={currentResults}
           selectedMedicine={currentSelected}
           setSelectedMedicine={setCurrentSelected}
-          dropdownLabel={infoSet === 'medicine' ? "Select Medicine" : "Select Symptom"}
+          dropdownLabel={
+            infoSet === "medicine" ? "Select Medicine" : "Select Symptom"
+          }
         />
 
         <TranslateSection
@@ -225,7 +240,11 @@ const HomePage: FC = () => {
           translateError={translateError}
           setTranslateError={setTranslateError}
           loading={loadingTranslate}
-          translateTitle={infoSet === 'medicine' ? "Translate/Localize drug name..." : "Translate/Localize symptoms..."}
+          translateTitle={
+            infoSet === "medicine"
+              ? "Translate/Localize drug name..."
+              : "Translate/Localize symptoms..."
+          }
         />
       </div>
     </div>

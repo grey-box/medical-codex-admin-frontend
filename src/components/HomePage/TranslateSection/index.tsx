@@ -131,6 +131,12 @@ const TranslateSection: FC<TranslateSectionProps> = ({
           data-testid="translate-error"
         />
       </div>
+      {isWarningModalOpen && (
+        <LastResortWarnModal
+          onConfirm={handleConfirmEnable}
+          onCancel={() => setIsWarningModalOpen(false)}
+        />
+      )}
     </div>
   );
 };
