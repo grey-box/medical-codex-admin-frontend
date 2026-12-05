@@ -18,21 +18,24 @@ This repository contains the frontend application for the Medical Codex Administ
 ## Local Development
 
 1. Clone the repository:
+
    ```bash
    git clone https://github.com/grey-box/medical-codex-admin-frontend.git
    cd medical-codex-admin-frontend
    ```
 
 2. Install dependencies:
+
    ```bash
    npm install
    ```
 
 3. Set up environment variables:
-    - Copy `.env.template` to `.env.local`
-    - Adjust values in `.env.local` as needed
+   - Copy `.env.template` to `.env.local`
+   - Adjust values in `.env.local` as needed
 
 4. Start the development server:
+
    ```bash
    npm run dev
    ```
@@ -76,11 +79,13 @@ npm run fix-format-and-lint  # Auto-format code and run linter
 ### Installation Steps (MacOS)
 
 1. Install Azure CLI:
+
    ```bash
    brew update && brew install azure-cli
    ```
 
 2. Login to Azure:
+
    ```bash
    az login --use-device-code
    export AZ_SUBSCRIPTION_ID="your_subscription_id"
@@ -88,6 +93,7 @@ npm run fix-format-and-lint  # Auto-format code and run linter
    ```
 
 3. Set up environment variables:
+
    ```bash
    export AZ_APPSERVICE_PLAN="MedicalCodexApp"
    export AZ_RESGRP="project_codex_dev"
@@ -95,6 +101,7 @@ npm run fix-format-and-lint  # Auto-format code and run linter
    ```
 
 4. Create an App Service Plan (if not existing):
+
    ```bash
    az appservice plan create \
    --name "${AZ_APPSERVICE_PLAN}" \
@@ -105,6 +112,7 @@ npm run fix-format-and-lint  # Auto-format code and run linter
    ```
 
 5. Create a web app:
+
    ```bash
    az webapp create --name "${AZ_APP_NAME}" \
    --resource-group "${AZ_RESGRP}" \
@@ -113,6 +121,7 @@ npm run fix-format-and-lint  # Auto-format code and run linter
    ```
 
 6. Configure environment variables:
+
    ```bash
    az webapp config appsettings set --name "${AZ_APP_NAME}" \
    --resource-group "${AZ_RESGRP}" \
@@ -129,7 +138,7 @@ npm run fix-format-and-lint  # Auto-format code and run linter
 
 ## Contributing
 
-This project is developed by Grey-Box. You should contact the organization and join our volunteer team before doing extensive work on this software. 
+This project is developed by Grey-Box. You should contact the organization and join our volunteer team before doing extensive work on this software.
 
 We will gladly accept small fixes as pull requests.
 
